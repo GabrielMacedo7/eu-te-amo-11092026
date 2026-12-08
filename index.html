@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Eu Te Amo ❤️</title>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Poppins:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      min-height: 100vh;
+      background: linear-gradient(160deg, #ffdbe7 0%, #fff6f9 50%, #ffd1e2 100%);
+      font-family: 'Poppins', sans-serif;
+      color: #6b213a;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 20px 14px;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    /* Chuva de corações com Eu Te Amo */
+    .hearts-container {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 10;
+    }
+
+    .falling-heart {
+      position: absolute;
+      top: -75px;
+      user-select: none;
+      animation: fall linear forwards;
+      opacity: 0.92;
+    }
+
+    .falling-heart svg {
+      filter: drop-shadow(0 3px 6px rgba(214, 51, 108, 0.25));
+    }
+
+    @keyframes fall {
+      0% {
+        transform: translateY(-75px) rotate(-10deg);
+        opacity: 0;
+      }
+      12% {
+        opacity: 0.95;
+      }
+      88% {
+        opacity: 0.95;
+      }
+      100% {
+        transform: translateY(112vh) rotate(14deg);
+        opacity: 0;
+      }
+    }
+
+    /* Cartão principal */
+    .container {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      max-width: 390px;
+      background: rgba(255, 255, 255, 0.86);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 2px solid #ffffff;
+      border-radius: 30px;
+      padding: 24px 20px;
+      box-shadow: 0 18px 45px rgba(214, 51, 108, 0.15);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 18px;
+    }
+
+    /* 1. Topo: EU TE AMO redondinho e sem barra */
+    .header-title {
+      font-family: 'Fredoka', 'Poppins', sans-serif;
+      font-size: 2.45rem;
+      font-weight: 700;
+      color: #d6336c;
+      letter-spacing: 1.5px;
+      text-align: center;
+      text-shadow: 0 3px 10px rgba(214, 51, 108, 0.16);
+    }
+
+    /* 2. Moldura da Foto Única */
+    .photo-box {
+      width: 100%;
+      position: relative;
+      border-radius: 22px;
+      overflow: hidden;
+      box-shadow: 0 10px 25px rgba(180, 45, 92, 0.16);
+      border: 4px solid #ffffff;
+      background: #ffeaf1;
+      aspect-ratio: 3 / 4;
+    }
+
+    .photo-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center top;
+      display: block;
+    }
+
+    .change-photo-btn {
+      position: absolute;
+      bottom: 10px;
+      right: 10px;
+      z-index: 15;
+      background: rgba(255, 255, 255, 0.92);
+      color: #d6336c;
+      border: 1.5px solid #ffc2d6;
+      border-radius: 20px;
+      padding: 7px 13px;
+      font-family: 'Poppins', sans-serif;
+      font-size: 0.74rem;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.16);
+      transition: transform 0.2s, background 0.2s;
+    }
+
+    .change-photo-btn:hover {
+      background: #ffffff;
+      transform: scale(1.05);
+    }
+
+    /* 3. Player de Música com Onda Sonora */
+    .music-player {
+      width: 100%;
+      background: #ffffff;
+      border-radius: 20px;
+      padding: 12px 16px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      box-shadow: 0 6px 20px rgba(214, 51, 108, 0.1);
+      border: 1.5px solid #ffd6e5;
+    }
+
+    .play-btn {
+      width: 44px;
+      height: 44px;
+      min-width: 44px;
+      border-radius: 50%;
+      border: none;
+      background: linear-gradient(135deg, #ff6b9d, #d6336c);
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(214, 51, 108, 0.3);
+      transition: transform 0.2s;
+    }
+
+    .play-btn:active {
+      transform: scale(0.94);
+    }
+
+    .waveform {
+      flex: 1;
+      height: 36px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 3px;
+    }
+
+    .bar {
+      flex: 1;
+      background: #f29cb9;
+      border-radius: 4px;
+      transition: height 0.2s ease, background 0.3s ease;
+    }
+
+    .music-player.playing .bar {
+      background: #d6336c;
+      animation: wave 0.85s ease-in-out infinite alternate;
+    }
+
+    @keyframes wave {
+      0% { height: 22%; }
+      100% { height: 96%; }
+    }
+
+    /* 4. Cronômetro de Tempo Juntos (fonte mais grossinha e cor destacada) */
+    .timer-box {
+      width: 100%;
+      background: linear-gradient(135deg, #fff0f5, #ffffff);
+      border: 2px solid #ffb8d0;
+      border-radius: 22px;
+      padding: 16px 12px;
+      text-align: center;
+      box-shadow: 0 6px 18px rgba(214, 51, 108, 0.09);
+    }
+
+    .timer-label {
+      font-size: 0.82rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 1.3px;
+      color: #c2255c;
+      margin-bottom: 10px;
+    }
+
+    .timer-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 6px;
+    }
+
+    .time-unit {
+      background: #ffffff;
+      border-radius: 12px;
+      padding: 9px 2px;
+      border: 1.5px solid #ffd6e5;
+    }
+
+    .time-value {
+      display: block;
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: #d6336c;
+      line-height: 1.2;
+    }
+
+    .time-name {
+      display: block;
+      font-size: 0.65rem;
+      font-weight: 700;
+      color: #9e3b5c;
+      margin-top: 2px;
+    }
+
+    .since-date {
+      margin-top: 10px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: #b83b66;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Fundo de corações caindo -->
+  <div class="hearts-container" id="heartsContainer"></div>
+
+  <!-- Tela Principal -->
+  <main class="container">
+    <!-- 1. Topo -->
+    <h1 class="header-title">EU TE AMO</h1>
+
+    <!-- 2. Foto do Casal -->
+    <section class="photo-box">
+      <img id="couplePhoto" src="foto.jpg" alt="Nossa Foto" onerror="this.src='https://images.unsplash.com/photo-1518199266791-5375a83190b7?auto=format&fit=crop&w=600&q=80'">
+      <button class="change-photo-btn" id="changePhotoBtn" type="button">📷 Escolher foto</button>
+      <input type="file" id="photoInput" accept="image/*" style="display:none;">
+    </section>
+
+    <!-- 3. Player de Música -->
+    <section class="music-player" id="musicPlayer">
+      <button class="play-btn" id="playBtn" aria-label="Tocar música">
+        <svg id="playIcon" width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+          <polygon points="6,4 20,12 6,20"></polygon>
+        </svg>
+        <svg id="pauseIcon" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" style="display:none;">
+          <rect x="6" y="4" width="4" height="16"></rect>
+          <rect x="14" y="4" width="4" height="16"></rect>
+        </svg>
+      </button>
+
+      <div class="waveform" id="waveform"></div>
+
+      <!-- QUANDO ESCOLHER A MÚSICA, COLOQUE O NOME DO ARQUIVO (ex: musica.mp3) OU LINK EM src="" -->
+      <audio id="bgMusic" loop preload="none">
+        <source src="musica.mp3" type="audio/mpeg">
+      </audio>
+    </section>
+
+    <!-- 4. Cronômetro de Tempo Juntos -->
+    <section class="timer-box">
+      <div class="timer-label">Juntos há</div>
+      <div class="timer-grid">
+        <div class="time-unit">
+          <span class="time-value" id="months">0</span>
+          <span class="time-name">Meses</span>
+        </div>
+        <div class="time-unit">
+          <span class="time-value" id="days">0</span>
+          <span class="time-name">Dias</span>
+        </div>
+        <div class="time-unit">
+          <span class="time-value" id="hours">00</span>
+          <span class="time-name">Horas</span>
+        </div>
+        <div class="time-unit">
+          <span class="time-value" id="minutes">00</span>
+          <span class="time-name">Min</span>
+        </div>
+        <div class="time-unit">
+          <span class="time-value" id="seconds">00</span>
+          <span class="time-name">Seg</span>
+        </div>
+      </div>
+      <div class="since-date">Desde 11 de Setembro de 2026 ❤️</div>
+    </section>
+  </main>
+
+  <script>
+    // 1. CHUVA DE CORAÇÕES COM "EU TE AMO" (VOLUME MAIOR)
+    const heartsContainer = document.getElementById('heartsContainer');
+
+    function createHeart() {
+      const heart = document.createElement('div');
+      heart.className = 'falling-heart';
+      heart.style.left = (Math.random() * 92) + 'vw';
+      const duration = 4.2 + Math.random() * 3.5;
+      heart.style.animationDuration = duration + 's';
+      const size = 44 + Math.random() * 24;
+
+      heart.innerHTML =
+        '<svg viewBox="0 0 100 90" style="width:' + size + 'px;height:' + size + 'px;">' +
+          '<path d="M50 85 C50 85 5 55 5 27 C5 12 17 2 31 2 C40 2 47 7 50 14 C53 7 60 2 69 2 C83 2 95 12 95 27 C95 55 50 85 50 85 Z" fill="#ff6b9d"/>' +
+          '<text x="50" y="34" text-anchor="middle" fill="#ffffff" font-family="Poppins, sans-serif" font-size="11" font-weight="800">EU TE</text>' +
+          '<text x="50" y="48" text-anchor="middle" fill="#ffffff" font-family="Poppins, sans-serif" font-size="11" font-weight="800">AMO</text>' +
+        '</svg>';
+
+      heartsContainer.appendChild(heart);
+      setTimeout(function() {
+        heart.remove();
+      }, duration * 1000);
+    }
+
+    for (let i = 0; i < 14; i++) {
+      setTimeout(createHeart, i * 140);
+    }
+    setInterval(createHeart, 220);
+
+    // 2. TROCA DE FOTO RÁPIDA NA TELA
+    const changePhotoBtn = document.getElementById('changePhotoBtn');
+    const photoInput = document.getElementById('photoInput');
+    const couplePhoto = document.getElementById('couplePhoto');
+
+    changePhotoBtn.addEventListener('click', function() {
+      photoInput.click();
+    });
+
+    photoInput.addEventListener('change', function(e) {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function(event) {
+        couplePhoto.src = event.target.result;
+      };
+      reader.readAsDataURL(file);
+    });
+
+    // 3. ONDA SONORA E PLAYER
+    const waveform = document.getElementById('waveform');
+    const barHeights = [28, 48, 72, 42, 88, 62, 95, 52, 78, 100, 68, 82, 48, 92, 58, 74, 38, 64, 44, 28];
+
+    for (let i = 0; i < barHeights.length; i++) {
+      const bar = document.createElement('div');
+      bar.className = 'bar';
+      bar.style.height = barHeights[i] + '%';
+      bar.style.animationDelay = (i * 0.08) + 's';
+      waveform.appendChild(bar);
+    }
+
+    const playBtn = document.getElementById('playBtn');
+    const playIcon = document.getElementById('playIcon');
+    const pauseIcon = document.getElementById('pauseIcon');
+    const musicPlayer = document.getElementById('musicPlayer');
+    const bgMusic = document.getElementById('bgMusic');
+    let isPlaying = false;
+
+    playBtn.addEventListener('click', function() {
+      isPlaying = !isPlaying;
+      musicPlayer.classList.toggle('playing', isPlaying);
+      playIcon.style.display = isPlaying ? 'none' : 'block';
+      pauseIcon.style.display = isPlaying ? 'block' : 'none';
+
+      if (isPlaying) {
+        bgMusic.play().catch(function() {});
+      } else {
+        bgMusic.pause();
+      }
+    });
+
+    // 4. CRONÔMETRO EM TEMPO REAL (11/09/2026)
+    const startDate = new Date(2026, 8, 11, 0, 0, 0);
+
+    function updateTimer() {
+      const now = new Date();
+      let diff = now - startDate;
+      if (diff < 0) diff = 0;
+
+      let years = now.getFullYear() - startDate.getFullYear();
+      let months = now.getMonth() - startDate.getMonth() + (years * 12);
+      let anchor = new Date(startDate);
+      anchor.setMonth(startDate.getMonth() + months);
+
+      if (anchor > now) {
+        months--;
+        anchor = new Date(startDate);
+        anchor.setMonth(startDate.getMonth() + months);
+      }
+
+      const remainingMs = now - anchor;
+      const days = Math.floor(remainingMs / (1000 * 60 * 60 * 24));
+      const hours = Math.floor((remainingMs / (1000 * 60 * 60)) % 24);
+      const minutes = Math.floor((remainingMs / (1000 * 60)) % 60);
+      const seconds = Math.floor((remainingMs / 1000) % 60);
+
+      document.getElementById('months').textContent = Math.max(0, months);
+      document.getElementById('days').textContent = Math.max(0, days);
+      document.getElementById('hours').textContent = String(Math.max(0, hours)).padStart(2, '0');
+      document.getElementById('minutes').textContent = String(Math.max(0, minutes)).padStart(2, '0');
+      document.getElementById('seconds').textContent = String(Math.max(0, seconds)).padStart(2, '0');
+    }
+
+    updateTimer();
+    setInterval(updateTimer, 1000);
+  </script>
+</body>
+</html>
